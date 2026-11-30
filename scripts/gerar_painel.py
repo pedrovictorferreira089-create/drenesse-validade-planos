@@ -170,8 +170,8 @@ def main():
         if e.get("data_aprox") and e["data"] and venc_ant:
             dias = (e["data"] - venc_ant).days
         acima = bool(nova and venda and nova > mais_meses(venda, limite))
-        # Segunda alteração que aumenta a validade (uma redução para voltar à regra não conta como repetição).
-        repetida = ordem[e["id"]] > 1 and not (e["de"] and e["para"] and e["para"] < e["de"])
+        # Segunda alteração que aumenta a validade (redução ou "de X para X" não conta como repetição).
+        repetida = ordem[e["id"]] > 1 and not (e["de"] and e["para"] and e["para"] <= e["de"])
         linhas.append({
             "plano": e["id"], "cliente": e["cliente"] or "Não informada", "unidade": e["unidade"], "vendedora": e["vendedora"] or "Não informada",
             "venda": venda.isoformat() if venda else "",
